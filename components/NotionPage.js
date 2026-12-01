@@ -6,6 +6,7 @@ import { isBrowser, loadExternalResource } from '@/lib/utils'
 import mediumZoom from '@fisch0920/medium-zoom'
 import 'katex/dist/katex.min.css'
 import dynamic from 'next/dynamic'
+import Head from 'next/head'
 import { useEffect, useId, useRef } from 'react'
 import { NotionRenderer } from 'react-notion-x'
 import OriginalityProof from './OriginalityProof'
@@ -16,7 +17,7 @@ import OriginalityProof from './OriginalityProof'
  * @param {*} param0
  * @returns
  */
-const NotionPage = ({ post, className }) => {
+const NotionPage = ({ post, className, desktopPreloadImageId }) => {
   // 是否关闭数据库和画册的点击跳转
   const POST_DISABLE_GALLERY_CLICK = siteConfig('POST_DISABLE_GALLERY_CLICK')
   const POST_DISABLE_DATABASE_CLICK = siteConfig('POST_DISABLE_DATABASE_CLICK')
@@ -28,6 +29,7 @@ const NotionPage = ({ post, className }) => {
   const zoomOwnerId = useId()
   const zoomSequence = useRef(0)
   const IMAGE_ZOOM_IN_WIDTH = siteConfig('IMAGE_ZOOM_IN_WIDTH', 1200)
+  const desktopPreloadImage = getDesktopPreloadImage(post, desktopPreloadImageId)
 
   // 页面首次打开时执行的勾子
   useEffect(() => {
@@ -173,6 +175,18 @@ const NotionPage = ({ post, className }) => {
       id='notion-article'
       ref={articleRef}
       className={`mx-auto overflow-hidden ${className || ''}`}>
+      {desktopPreloadImage && (
+        <Head>
+          <link
+            key='notion-desktop-lcp-image'
+            rel='preload'
+            as='image'
+            href={desktopPreloadImage}
+            media='(min-width: 1024px)'
+            fetchpriority='high'
+          />
+        </Head>
+      )}
       <NotionRenderer
         recordMap={post?.blockMap}
         mapPageUrl={mapPageUrl}
@@ -195,6 +209,34 @@ const NotionPage = ({ post, className }) => {
       {hasCodeBlock(post?.blockMap) && <PrismMac />}
     </div>
   )
+}
+
+const getDesktopPreloadImage = (post, imageId) => {
+  if (!imageId) return null
+
+  const recordMap = post?.blockMap
+  const page = recordMap?.block?.[post.id]?.value
+  // The nominated image must still be near the start of the article.
+  if (!page?.content?.slice(0, 2).includes(imageId)) return null
+
+  const image = recordMap.block[imageId]?.value
+  if (image?.type !== 'image') return null
+
+  // Match react-notion-x's Asset source selection so the browser reuses the request.
+  const originalSource = image.properties?.source?.[0]?.[0]
+  let source = recordMap.signed_urls?.[imageId] || originalSource
+  if (!source) return null
+
+  if (image.space_id) {
+    const url = new URL(source)
+    url.searchParams.set('spaceId', image.space_id)
+    source = url.toString()
+  }
+  if (!source.includes('.gif') && source.includes('file.notion.so')) {
+    source = originalSource
+  }
+
+  return mapImgUrl(source, image)
 }
 
 const hasCodeBlock = blockMap => {

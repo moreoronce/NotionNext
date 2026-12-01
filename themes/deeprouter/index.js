@@ -29,6 +29,9 @@ import { formatDateFmt } from '@/lib/utils/formatDate'
 
 const encodedPath = (base, value) => `${base}/${encodeURIComponent(value)}`
 
+// This screenshot was the desktop LCP element in the article's production trace.
+const antigravityScreenshotId = '2e897571-0fee-8017-b3c0-f2f03156d671'
+
 // 非首屏组件 - 动态加载
 const TableOfContents = dynamic(() => import('./components/TableOfContents'), { ssr: false })
 const ArticleLock = dynamic(() => import('./components/ArticleLock'), { ssr: false })
@@ -173,6 +176,9 @@ const LayoutSlug = props => {
     }
 
     const fileName = post.slug ? `${post.slug}.md` : 'ARTICLE.md'
+    const desktopPreloadImageId = post.slug === 'article/antigravity-reverse-proxy-guide'
+        ? antigravityScreenshotId
+        : undefined
     const showDetailCategory = siteConfig('DEEPROUTER_POST_DETAIL_CATEGORY', true, CONFIG)
     const showDetailTags = siteConfig('DEEPROUTER_POST_DETAIL_TAG', true, CONFIG)
     const showToc = siteConfig('DEEPROUTER_WIDGET_TOC', true, CONFIG)
@@ -245,7 +251,7 @@ const LayoutSlug = props => {
                         <div className='mt-8'>
                             <TerminalCard title={fileName} readonly>
                                 <article id='article-wrapper' className='article-content flow-root'>
-                                    {post && <NotionPage post={post} />}
+                                    <NotionPage post={post} desktopPreloadImageId={desktopPreloadImageId} />
                                 </article>
                             </TerminalCard>
                         </div>
