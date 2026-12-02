@@ -93,7 +93,7 @@ const DeeprouterSemanticHeading = ({ pageProps, router, theme }) => {
     <h1
       className={
         isPost
-          ? 'text-3xl font-bold text-[#cc7a60] mb-4'
+          ? 'text-3xl font-bold text-[#b45335] mb-4'
           : 'text-2xl font-bold text-[#111827] mb-6'
       }>
       {heading}

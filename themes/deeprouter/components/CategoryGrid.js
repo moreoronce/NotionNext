@@ -30,10 +30,10 @@ export default function CategoryGrid({ categories }) {
                         {/* 代码内容 */}
                         <div className="p-4 font-mono text-sm">
                             <div className="mb-1">
-                                <span className="text-[#cc7a60]">import</span>
+                                <span className="text-[#b45335]">import</span>
                                 <span className="text-[#1A1A1A] font-semibold ml-2">{category.name}</span>
                             </div>
-                            <div className="text-[#cc7a60]">
+                            <div className="text-[#b45335]">
                                 {'// '}{category.count} 篇文章
                             </div>
                         </div>

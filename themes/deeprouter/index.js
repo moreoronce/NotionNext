@@ -195,7 +195,7 @@ const LayoutSlug = props => {
                 <span className='text-[#666666]'>$ pwd: ~ / </span>
                 {showDetailCategory && post.category && (
                     <>
-                        <SmartLink href={encodedPath('/category', post.category)} className='text-[#cc7a60] hover:underline'>
+                        <SmartLink href={encodedPath('/category', post.category)} className='text-[#b45335] hover:underline'>
                             {post.category}
                         </SmartLink>
                         <span className='text-[#666666]'> / </span>
@@ -226,15 +226,15 @@ const LayoutSlug = props => {
                                     <div className='flex flex-wrap gap-4 mt-2'>
                                         {showDetailCategory && post.category && (
                                             <span>
-                                                <span className='text-[#cc7a60]'>📁 category:</span> {post.category}
+                                                <span className='text-[#b45335]'>📁 category:</span> {post.category}
                                             </span>
                                         )}
                                         <span>
-                                            <span className='text-[#cc7a60]'>📅 updated:</span> {formatDateFmt(post.lastEditedDate || post.publishDate || post.date, 'yyyy-MM-dd')}
+                                            <span className='text-[#b45335]'>📅 updated:</span> {formatDateFmt(post.lastEditedDate || post.publishDate || post.date, 'yyyy-MM-dd')}
                                         </span>
                                         {showDetailTags && post.tags?.length > 0 && (
                                             <span>
-                                                <span className='text-[#cc7a60]'>🏷️ tags:</span> {post.tags.slice(0, 3).join(', ')}
+                                                <span className='text-[#b45335]'>🏷️ tags:</span> {post.tags.slice(0, 3).join(', ')}
                                             </span>
                                         )}
                                     </div>
@@ -377,7 +377,7 @@ const LayoutSlug = props => {
                                         >
                                             <span className='w-6 h-6 bg-[#ea580c] rounded-full flex items-center justify-center text-white text-xs flex-shrink-0'>📄</span>
                                             <div className='min-w-0'>
-                                                <div className='text-[#cc7a60] group-hover:underline'>import <span className='text-[#ea580c]'>{rPost.title?.slice(0, 20)}</span></div>
+                                                <div className='text-[#b45335] group-hover:underline'>import <span className='text-[#ea580c]'>{rPost.title?.slice(0, 20)}</span></div>
                                                 <div className='text-[#ea580c] text-xs truncate'>{`from "${rPost.category || 'posts'}"`}</div>
                                             </div>
                                         </SmartLink>
@@ -444,8 +444,8 @@ const LayoutArchive = props => {
     const groups = {}
     posts?.forEach(post => {
         const date = new Date(post.publishDate || post.date)
-        const year = date.getFullYear()
-        const month = date.getMonth() + 1
+        const year = date.getUTCFullYear()
+        const month = date.getUTCMonth() + 1
         const key = `${year}-${month.toString().padStart(2, '0')}`
         if (!groups[key]) groups[key] = []
         groups[key].push(post)
@@ -492,7 +492,7 @@ const LayoutCategoryIndex = props => {
             {/* 终端风格标题 */}
             <div className='mb-6'>
                 <div className='font-mono text-sm text-[#666666]'>
-                    <span className='text-[#cc7a60]'>$</span> ls ./categories/
+                    <span className='text-[#b45335]'>$</span> ls ./categories/
                 </div>
             </div>
 
@@ -513,7 +513,7 @@ const LayoutTagIndex = props => {
             {/* 终端风格标题 */}
             <div className='mb-6'>
                 <div className='font-mono text-sm text-[#666666]'>
-                    <span className='text-[#cc7a60]'>$</span> ls ./tags/
+                    <span className='text-[#b45335]'>$</span> ls ./tags/
                 </div>
             </div>
 

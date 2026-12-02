@@ -60,18 +60,17 @@ class MyDocument extends Document {
       <Html lang={BLOG.LANG} suppressHydrationWarning>
         <Head>
           <ArchiveSeoHead meta={archiveSeoMeta} />
-          {BLOG.FONT_AWESOME && (
-            <>
-              <link
-                rel='preconnect'
-                href='https://cdnjs.cloudflare.com'
-                crossOrigin='anonymous'
-              />
-              <link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
-            </>
-          )}
-          <link rel='preconnect' href='https://images.unsplash.com' />
-          <link rel='dns-prefetch' href='//images.unsplash.com' />
+          {BLOG.FONT_AWESOME &&
+            BLOG.FONT_AWESOME.includes('cdnjs.cloudflare.com') && (
+              <>
+                <link
+                  rel='preconnect'
+                  href='https://cdnjs.cloudflare.com'
+                  crossOrigin='anonymous'
+                />
+                <link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+              </>
+            )}
 
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (

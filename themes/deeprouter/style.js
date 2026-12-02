@@ -12,6 +12,7 @@ const Style = () => {
     const updateListCounters = () => {
       // 获取所有有序列表
       const lists = Array.from(document.querySelectorAll('#theme-deeprouter .notion-list-numbered'))
+      if (lists.length === 0) return
 
       // 1. 第一步：读取所有 DOM 信息 (避免 Layout Thrashing)
       const listMetrics = lists.map(ol => {
@@ -78,20 +79,20 @@ const Style = () => {
         --dr-text-muted: #6B7280;
         
         /* 核心主色 */
-        --dr-brand: #cc7a60; /* 官方: #cc7a60 暖红褐 */
+        --dr-brand: #b45335; /* 官方: #b45335 暖红褐 */
         
-        --dr-keyword: #cc7a60; /* 统一使用主色 */
-        --dr-link: #cc7a60;
-        --dr-link-hover: #b4654d; /* 加深一点用于悬停 */
+        --dr-keyword: #b45335; /* 统一使用主色 */
+        --dr-link: #b45335;
+        --dr-link-hover: #9a3f24; /* 加深一点用于悬停 */
         
-        --dr-teal: #cc7a60; /* 替换掉原来的青色 */
-        --dr-orange: #cc7a60; /* 替换掉原来的橙色 */
+        --dr-teal: #b45335; /* 替换掉原来的青色 */
+        --dr-orange: #b45335; /* 替换掉原来的橙色 */
         
         --dr-dot-red: #EF4444; /* 调整为更现代的红 */
         --dr-dot-yellow: #F59E0B;
         --dr-dot-green: #10B981;
         --dr-telegram: #0369a1;
-        --dr-tag-bg: #cc7a60;
+        --dr-tag-bg: #b45335;
         --dr-nav-bg: rgba(255, 255, 255, 0.9);
       }
 
@@ -214,16 +215,16 @@ const Style = () => {
       }
 
       .nav-cmd-btn:hover {
-        background: rgba(204, 122, 96, 0.08); /* #cc7a60 极淡背景 */
+        background: rgba(204, 122, 96, 0.08); /* #b45335 极淡背景 */
         border-color: rgba(204, 122, 96, 0.4);
-        color: #cc7a60;
+        color: #b45335;
       }
 
       .nav-cmd-btn.active,
       .nav-cmd-btn[aria-current="page"] {
         background: rgba(204, 122, 96, 0.1);
         border-color: rgba(204, 122, 96, 0.5);
-        color: #cc7a60;
+        color: #b45335;
         font-weight: 600;
       }
 
@@ -267,6 +268,10 @@ const Style = () => {
         color: var(--dr-link);
         text-decoration: none;
         transition: color 0.2s ease;
+      }
+
+      #theme-deeprouter a.underline {
+        text-decoration: underline;
       }
 
       #theme-deeprouter a:hover {

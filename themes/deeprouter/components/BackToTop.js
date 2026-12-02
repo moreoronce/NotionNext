@@ -29,14 +29,14 @@ export default function BackToTop() {
                        flex items-center gap-2 px-4 py-2
                        bg-white/80 backdrop-blur-md border border-[#E5E5E5] rounded-lg shadow-lg
                        font-mono text-sm
-                       hover:border-[#cc7a60] hover:shadow-xl
+                       hover:border-[#b45335] hover:shadow-xl
                        transition-all duration-300"
             aria-label="返回顶部"
         >
-            <span className="text-[#cc7a60]">$</span>
+            <span className="text-[#b45335]">$</span>
             <span className="text-[#1A1A1A]">cd</span>
-            <span className="text-[#cc7a60]">⬆</span>
-            <span className="text-[#cc7a60]">top</span>
+            <span className="text-[#b45335]">⬆</span>
+            <span className="text-[#b45335]">top</span>
         </button>
     )
 }

@@ -46,7 +46,7 @@ export default function PostCard({
                 <div className="terminal-body font-mono text-sm p-4">
                     <CodeRow line={1}>
                         <div className="mb-0">
-                            <span className="text-[#cc7a60]">name: </span>
+                            <span className="text-[#b45335]">name: </span>
                             <h2 className="inline font-mono font-semibold text-[#111827] text-base">
                                 {`'${post.title}'`}
                             </h2>
@@ -56,7 +56,7 @@ export default function PostCard({
                     {showPreview && post.summary && (
                         <CodeRow line={2}>
                             <div className="mb-0">
-                                <span className="text-[#cc7a60]">desc: </span>
+                                <span className="text-[#b45335]">desc: </span>
                                 <span className="font-mono text-[#4B5563] line-clamp-2 inline max-w-[90%] align-top">
                                     {`'${post.summary}'`}
                                 </span>
@@ -72,7 +72,7 @@ export default function PostCard({
                     {/* Tags & Categories 互换位置：Tags在前，Category在后 */}
                     <div className="flex items-center gap-2">
                         {showTags && post.tags?.slice(0, 3).map((tag) => (
-                            <span key={tag} className="text-xs text-[#6B7280] hover:text-[#cc7a60] transition-colors">
+                            <span key={tag} className="text-xs text-[#6B7280] hover:text-[#b45335] transition-colors">
                                 #{tag}
                             </span>
                         ))}

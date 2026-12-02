@@ -53,7 +53,7 @@ export default function Header(props) {
             <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
                 {/* Logo - 带闪烁光标 */}
                 <SmartLink href="/" className="flex items-center gap-2 text-lg font-semibold text-[#1A1A1A] hover:text-[#1A1A1A]">
-                    <span className="text-[#cc7a60]">&gt;_</span>
+                    <span className="text-[#b45335]">&gt;_</span>
                     <span>{siteConfig('TITLE') || 'DeepRouter'}</span>
                     <span className="w-2 h-5 bg-[#ea580c] animate-[cursor-blink_1s_ease-in-out_infinite]"></span>
                 </SmartLink>
@@ -82,9 +82,9 @@ export default function Header(props) {
                                                 <SmartLink
                                                     key={idx}
                                                     href={sub.href}
-                                                    className="block px-4 py-2 text-sm text-[#4B5563] hover:bg-[rgba(204,122,96,0.08)] hover:text-[#cc7a60] truncate"
+                                                    className="block px-4 py-2 text-sm text-[#4B5563] hover:bg-[rgba(204,122,96,0.08)] hover:text-[#b45335] truncate"
                                                 >
-                                                    <span className="text-[#cc7a60] mr-2">→</span>
+                                                    <span className="text-[#b45335] mr-2">→</span>
                                                     {sub.title}
                                                 </SmartLink>
                                             ))}
@@ -186,7 +186,7 @@ function MobileMenuButton({ links, telegramUrl, twitterUrl, onSearch }) {
         <div className="md:hidden" ref={menuRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 text-[#cc7a60] hover:text-[#b4654d] transition-colors"
+                className="p-2 text-[#b45335] hover:text-[#b4654d] transition-colors"
                 aria-label={isOpen ? "关闭菜单" : "打开菜单"}
                 aria-expanded={isOpen}
                 aria-controls="deeprouter-mobile-menu"
@@ -211,7 +211,7 @@ function MobileMenuButton({ links, telegramUrl, twitterUrl, onSearch }) {
                         <div key={index}>
                             <SmartLink
                                 href={link.href}
-                                className={`flex items-center gap-2 py-3 transition-colors ${active ? 'text-[#cc7a60] font-semibold' : 'text-[#111827] hover:text-[#cc7a60]'}`}
+                                className={`flex items-center gap-2 py-3 transition-colors ${active ? 'text-[#b45335] font-semibold' : 'text-[#111827] hover:text-[#b45335]'}`}
                                 aria-current={active ? 'page' : undefined}
                                 onClick={(e) => {
                                     setIsOpen(false)
@@ -221,7 +221,7 @@ function MobileMenuButton({ links, telegramUrl, twitterUrl, onSearch }) {
                                     }
                                 }}
                             >
-                                <span className="text-[#cc7a60] font-mono">$</span>
+                                <span className="text-[#b45335] font-mono">$</span>
                                 <span>{link.cmd || link.name}</span>
                             </SmartLink>
                             {link.subMenus && link.subMenus.length > 0 && (
@@ -230,10 +230,10 @@ function MobileMenuButton({ links, telegramUrl, twitterUrl, onSearch }) {
                                         <SmartLink
                                             key={idx}
                                             href={sub.href}
-                                            className="flex items-center gap-2 py-2 text-sm text-[#4B5563] hover:text-[#cc7a60]"
+                                            className="flex items-center gap-2 py-2 text-sm text-[#4B5563] hover:text-[#b45335]"
                                             onClick={() => setIsOpen(false)}
                                         >
-                                            <span className="text-[#cc7a60]">→</span>
+                                            <span className="text-[#b45335]">→</span>
                                             {sub.title}
                                         </SmartLink>
                                     ))}
