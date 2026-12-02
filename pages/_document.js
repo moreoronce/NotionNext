@@ -51,7 +51,10 @@ class MyDocument extends Document {
 
   render() {
     const archiveSeoPosts = getArchiveSeoPosts(this.props.__NEXT_DATA__)
-    const archiveSeoMeta = getArchiveSeoMeta(this.props.__NEXT_DATA__)
+    const archiveSeoMeta = getArchiveSeoMeta(
+      this.props.__NEXT_DATA__,
+      this.props.head
+    )
 
     return (
       <Html lang={BLOG.LANG} suppressHydrationWarning>

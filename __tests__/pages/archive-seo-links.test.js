@@ -88,6 +88,19 @@ describe('archive SEO links', () => {
     )
   })
 
+  it('skips fallback metadata when the page already rendered its title', () => {
+    const nextData = {
+      page: '/archive',
+      props: { pageProps: { siteInfo: { title: 'Deep Router' } } }
+    }
+    const head = [
+      <meta key='charset' charSet='utf-8' />,
+      <title key='title'>归档 | Deep Router</title>
+    ]
+
+    expect(getArchiveSeoMeta(nextData, head)).toBeNull()
+  })
+
   it('keeps href data when archive posts are trimmed', () => {
     expect(
       cleanArchivePost({

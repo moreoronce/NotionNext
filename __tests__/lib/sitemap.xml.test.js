@@ -86,6 +86,14 @@ describe('generateSitemapXml', () => {
         {
           slug: 'search',
           publishDay: '2026-02-20'
+        },
+        {
+          slug: '%23',
+          publishDay: '2026-02-20'
+        },
+        {
+          slug: 'article/c%23',
+          publishDay: '2026-02-20'
         }
       ]
     })
@@ -104,6 +112,8 @@ describe('generateSitemapXml', () => {
       locs.filter(loc => loc === 'https://example.com/about')
     ).toHaveLength(1)
     expect(locs).not.toContain('https://example.com/search')
+    expect(locs).not.toContain('https://example.com/%23')
+    expect(locs).toContain('https://example.com/article/c%23')
     expect(new Set(locs).size).toBe(locs.length)
   })
 })
